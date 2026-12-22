@@ -61,9 +61,13 @@ export default async function handler(req, res) {
       }),
     });
     const result = await telegramResponse.json();
-    if (!telegramResponse.ok || !result.ok) {
-      return res.status(502).json({ error: "Не удалось передать заявку в Telegram." });
-    }
+   if (!telegramResponse.ok || !result.ok) {
+  console.error("Telegram API error:", telegramResponse.status, result);
+  return res.status(502).json({
+    error: "Не удалось передать заявку в Telegram.",
+    details: result.description || "Неизвестная ошибка Telegram"
+  });
+}
     return res.status(200).json({ ok: true });
   } catch {
     return res.status(502).json({ error: "Ошибка связи с Telegram. Попробуйте позже." });
