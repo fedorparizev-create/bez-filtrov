@@ -1,6 +1,6 @@
 const TELEGRAM_API = "https://api.telegram.org";
 
-function escapeHtml(value) {
+function escapeHtml(value){
   return String(value).replace(/[&<>"']/g, (char) => ({
     "&": "&amp;",
     "<": "&lt;",
